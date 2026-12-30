@@ -1,5 +1,7 @@
 # Product Demand Forecasting | Inventory Planning
 
+**[Interview walkthrough + line-by-line explanation of the main Python script](INTERVIEW_CODE_WALKTHROUGH.md)**
+
 How many units might a store need tomorrow? I compared three methods using daily sales from three Olist categories. I used units sold as a rough measure of demand, since I don't know when items were out of stock.
 
 ![Health and beauty had the lowest forecast error](results.svg)
