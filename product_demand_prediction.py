@@ -23,9 +23,8 @@ def daily_counts(path):
             z.open("olist_products_dataset.csv"),
             usecols=["product_id", "product_category_name"],
         )
-    data = items.merge(products, validate="many_to_one").merge(
-        orders, validate="many_to_one"
-    )
+    data = items.merge(products, on="product_id", validate="many_to_one")
+    data = data.merge(orders, on="order_id", validate="many_to_one")
     data = data[
         data.order_status.eq("delivered") & data.product_category_name.isin(categories)
     ].copy()
@@ -55,6 +54,7 @@ for category in categories:
             "mean7": units.shift(1).rolling(7).mean(),
         }
     ).dropna()
+    # Leave eight weeks for daily checks.
     train = x.iloc[:-56]
     test = x.iloc[-56:]
     model = RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=42)
