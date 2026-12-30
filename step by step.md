@@ -14,10 +14,10 @@ For health and beauty, the forest cut the error from 32.47% to 28.29% versus the
 
 - `validate="many_to_one"`: Checks that each item matches at most one product and one order record during joins.
 - `unstack(fill_value=0)`: Converts category groups into daily columns and fills absent category-day combinations.
-- `counts.reindex(dates, fill_value=0)`: Creates a continuous calendar. a zero means no recorded sale, not proof of no customer demand.
+- `counts.reindex(dates, fill_value=0)`: Creates a continuous calendar. A zero means no recorded sale, not proof of no customer demand.
 - `units.shift(7)`: Uses sales from the same weekday one week earlier as a simple baseline feature.
 - `units.shift(1).rolling(7).mean()`: Calculates the previous seven days' average without including the current day's sales.
 - `x.iloc[-56:]`: Holds out the final 56 days to check future-period performance.
-- `abs(actual - predicted).sum() / actual.sum()`: WAPE scales total absolute unit error by total observed units. it is not per-day percentage error.
+- `abs(actual - predicted).sum() / actual.sum()`: WAPE scales total absolute unit error by total observed units. It is not per-day percentage error.
 
 [Full line-by-line reference for the earlier version](https://github.com/pouyanrezania/Product_Demand_Prediction/blob/893b1d74001d36efcd7bd8e9c6191a22091a85f9/step%20by%20step.md) · [Back to the project](README.md)
