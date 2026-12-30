@@ -2,6 +2,8 @@
 
 How many units might a store need tomorrow? I compared three methods using daily sales from three Olist categories. I used units sold as a rough measure of demand, since I don't know when items were out of stock.
 
+![Health and beauty had the lowest forecast error](results.svg)
+
 | Category | Random forest | Previous week, same day | Seven-day mean |
 |---|---:|---:|---:|
 | Bed, bath and table | 33.25% | 51.74% | 35.06% |
@@ -29,3 +31,5 @@ python3 product_demand_prediction.py
 ## Source
 
 I adapted the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) by filtering and aggregating the original tables. This educational project and its derived data are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+[More projects by Pouyan Rezania](https://github.com/pouyanrezania)
