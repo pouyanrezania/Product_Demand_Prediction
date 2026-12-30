@@ -1,6 +1,6 @@
-# Product Demand Forecasting | Inventory Planning
+# Inventory Planning | Daily Unit Forecasts
 
-**[Step by Step](step%20by%20step.md)**
+[My interview walkthrough](step%20by%20step.md) · [Portfolio](https://github.com/pouyanrezania)
 
 How many units might a store need tomorrow? I compared three methods using daily sales from three Olist categories. I used units sold as a rough measure of demand, since I don't know when items were out of stock.
 
@@ -18,7 +18,7 @@ Each percentage is the sum of absolute errors divided by units sold (WAPE). Lowe
 
 1. I joined order items to products and orders. Each item row contributes one unit. I filled calendar gaps with zero recorded units to keep weekly comparisons aligned.
 2. I kept the last 56 days for testing. For each day I used its weekday, sales seven days earlier and the mean of the previous seven days.
-3. I fitted one forest per category. During testing, yesterday's observed sales could inform today's estimate. This tests a one-day horizon, not a single 56-day forecast.
+3. I fitted one forest per category. During testing, yesterday's observed sales could inform today's estimate. I made 56 separate one-day forecasts.
 4. I saved [the errors and unit counts](comparison.csv). For an inventory decision I'd next separate underestimates from overestimates because a stockout and leftover goods have different costs.
 
 ## Run
@@ -33,5 +33,3 @@ python3 product_demand_prediction.py
 ## Source
 
 I adapted the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) by filtering and aggregating the original tables. This educational project and its derived data are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-
-[More projects by Pouyan Rezania](https://github.com/pouyanrezania)
