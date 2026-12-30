@@ -1,0 +1,10 @@
+category,method,units,wape_pct
+cama_mesa_banho,forest,1210,33.25
+cama_mesa_banho,same_weekday,1210,51.74
+cama_mesa_banho,rolling_mean,1210,35.06
+beleza_saude,forest,1528,28.29
+beleza_saude,same_weekday,1528,43.91
+beleza_saude,rolling_mean,1528,32.47
+esporte_lazer,forest,886,32.2
+esporte_lazer,same_weekday,886,43.45
+esporte_lazer,rolling_mean,886,33.23
